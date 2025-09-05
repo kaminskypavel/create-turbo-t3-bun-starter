@@ -14,12 +14,17 @@ const baseUrl =
       ? `https://${env.VERCEL_URL}`
       : "http://localhost:3000";
 
+const productionUrl = env.VERCEL_PROJECT_PRODUCTION_URL ?? "turbo.t3.gg";
+const isLocalhost = productionUrl.includes("localhost");
+
 export const auth = initAuth({
   baseUrl,
-  productionUrl: `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? "turbo.t3.gg"}`,
+  productionUrl: isLocalhost
+    ? `http://${productionUrl}`
+    : `https://${productionUrl}`,
   secret: env.AUTH_SECRET,
-  discordClientId: env.AUTH_DISCORD_ID,
-  discordClientSecret: env.AUTH_DISCORD_SECRET,
+  googleClientId: env.AUTH_GOOGLE_CLIENT_ID,
+  googleClientSecret: env.AUTH_GOOGLE_CLIENT_SECRET,
 });
 
 export const getSession = cache(async () =>
