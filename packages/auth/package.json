@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@acme/db": "workspace:*",
+    "@acme/db": "*",
     "@better-auth/expo": "1.2.12",
     "@t3-oss/env-nextjs": "^0.13.6",
     "better-auth": "1.2.12",
@@ -28,9 +28,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@acme/eslint-config": "workspace:*",
-    "@acme/prettier-config": "workspace:*",
-    "@acme/tsconfig": "workspace:*",
+    "@acme/eslint-config": "*",
+    "@acme/prettier-config": "*",
+    "@acme/tsconfig": "*",
     "@better-auth/cli": "1.2.12",
     "@types/react": "catalog:react19",
     "eslint": "catalog:",
