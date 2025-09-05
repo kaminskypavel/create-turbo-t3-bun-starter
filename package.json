@@ -3,7 +3,7 @@
   "private": true,
   "engines": {
     "node": ">=22.14.0",
-    "pnpm": ">=9.6.0"
+    "bun": ">=1.2.21"
   },
   "scripts": {
     "build": "turbo run build",
