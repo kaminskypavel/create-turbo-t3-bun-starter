@@ -9,7 +9,7 @@
     "build": "turbo run build",
     "clean": "git clean -xdf node_modules",
     "clean:workspaces": "turbo run clean",
-    "auth:generate": "pnpm -F @acme/auth generate",
+    "auth:generate": "bun -F @acme/auth generate",
     "db:push": "turbo -F @acme/db push",
     "db:studio": "turbo -F @acme/db studio",
     "dev": "turbo watch dev --continue",
@@ -18,8 +18,8 @@
     "format:fix": "turbo run format --continue -- --write --cache --cache-location .cache/.prettiercache",
     "lint": "turbo run lint --continue -- --cache --cache-location .cache/.eslintcache",
     "lint:fix": "turbo run lint --continue -- --fix --cache --cache-location .cache/.eslintcache",
-    "lint:ws": "pnpm dlx sherif@latest",
-    "postinstall": "pnpm lint:ws",
+    "lint:ws": "bunx sherif@latest",
+    "postinstall": "bun run lint:ws",
     "typecheck": "turbo run typecheck",
     "ui-add": "turbo run ui-add",
     "android": "expo run:android",
@@ -38,5 +38,28 @@
     "apps/*",
     "packages/*",
     "tooling/*"
-  ]
+  ],
+  "catalogs": {
+    "": {
+      "prettier": "^3.4.2",
+      "typescript": "^5.7.3",
+      "eslint": "^9.18.0",
+      "zod": "^3.24.1",
+      "tailwindcss": "^3.4.17",
+      "@types/react": "^19.0.5",
+      "@types/react-dom": "^19.0.3",
+      "@tanstack/react-query": "^5.63.2",
+      "@trpc/client": "^11.0.1",
+      "@trpc/server": "^11.0.1",
+      "@trpc/tanstack-react-query": "^11.0.1",
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0"
+    },
+    "react19": {
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0",
+      "@types/react": "^19.0.5",
+      "@types/react-dom": "^19.0.3"
+    }
+  }
 }
